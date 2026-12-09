@@ -54,7 +54,7 @@ Plutôt que de s'appuyer sur un annuaire statique mis à jour manuellement, **Fi
 ## 🌟 Fonctionnalités clés
 
 ### 🤖 Automation Nocturne & Remplacement Autonome (Self-Healing)
-* **Crawler Python Chasseur (22h00)** : Analyse automatique de `sources.txt` avec calcul déterministe d'un score de qualité (détection de lecteurs vidéo `iframe`, `jwplayer`, tags `VF`, `VOSTFR`, `HD`).
+* **Crawler Python Chasseur (22h00)** : Analyse automatique de `source.txt` avec calcul déterministe d'un score de qualité (détection de lecteurs vidéo `iframe`, `jwplayer`, tags `VF`, `VOSTFR`, `HD`).
 * **Audit de Santé & Redirection (Google Apps Script)** : Test systématique des codes de réponse HTTP. En cas de redirection (301/302), l'URL est mise à jour instantanément.
 * **Auto-Remplacement via Leaderboard** : Si un site tombe, le script extrait un domaine de secours valide sur STMGarenix, vérifie son authenticité et met à jour la base de données sans intervention humaine.
 
@@ -77,7 +77,7 @@ Le projet s'appuie sur une séparation stricte des responsabilités entre la col
 ```text
   ┌──────────────────────────────────────────────────────────┐
   │                 1. COLLECTE (GitHub Actions)             │
-  │  Crawler Python (22h00) -> Scrape sources.txt (Telegram)  │
+  │  Crawler Python (22h00) -> Scrape source.txt (Telegram)   │
   └────────────────────────────┬─────────────────────────────┘
                                │ 2. POST Webhook JSON (WEBHOOK_TOKEN)
                                ▼
@@ -105,7 +105,7 @@ Le projet s'appuie sur une séparation stricte des responsabilités entre la col
 ```text
 .
 ├── crawler.py                       # Crawler Python : collecte, scoring, envoi par lots
-├── sources.txt                      # Pages à analyser (une URL par ligne)
+├── source.txt                       # Pages à analyser (une URL par ligne)
 ├── index.html                       # Dashboard (déployé sur Netlify)
 └── .github/workflows/crawler.yml    # Exécution quotidienne + lancement manuel
 ```

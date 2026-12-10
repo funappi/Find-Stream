@@ -151,3 +151,11 @@ Le projet s'appuie sur une séparation stricte des responsabilités entre la col
 Ce projet est distribué sous la licence [PolyForm Noncommercial 1.0.0](LICENSE) : utilisation, modification et partage libres pour tout **usage non commercial**.
 
 **Usage commercial : contacte-moi pour une licence séparée** — [Funappi](https://github.com/funappi).
+
+## Mettre à jour le CSS
+
+Le style Tailwind est compilé dans `tailwind.css` (plus de script `cdn.tailwindcss.com`). Après avoir ajouté une classe dans `index.html` :
+
+```bash
+npx tailwindcss@3 -c tailwind.config.js -i src/tailwind.input.css -o tailwind.css --minify
+```

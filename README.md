@@ -15,6 +15,10 @@
     <i>Une infrastructure autonome en 3 couches dédiée à la découverte, la vérification en temps réel et la curation intelligente de catalogues de streaming (Films, Séries, Animés). Design réactif "Zero-Framework" garantissant une compatibilité universelle anti-blocage.</i>
   </p>
 
+  <p>
+    <a href="https://find-stream.netlify.app/"><b>Ouvrir l'application</b></a>
+  </p>
+
 </div>
 
 <p align="center">

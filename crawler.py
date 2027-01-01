@@ -1,5 +1,6 @@
 import os
 import re
+import sys
 import time
 import cloudscraper
 from bs4 import BeautifulSoup
@@ -17,6 +18,7 @@ MAX_SITES_ENVOYES = 20
 SCORE_MINIMUM = 6
 TAILLE_LOT = 5                 # envoi au webhook tous les 5 sites qualifiés
 BUDGET_SECONDES = 8 * 60       # on s'arrête proprement avant le timeout de 10 min du workflow
+FICHIER_SOURCES = "source.txt" # pages à analyser, une URL par ligne
 
 # ============================================================
 # FILTRES & RÈGLES D'ANALYSE
@@ -218,9 +220,9 @@ def extraire_liens_source(url_source):
     return liens_valides
 
 def charger_sources():
-    """Charge le fichier sources.txt avec déduplication conservant l'ordre."""
+    """Charge le fichier des sources (FICHIER_SOURCES) avec déduplication conservant l'ordre."""
     try:
-        with open("sources.txt", "r", encoding="utf-8") as f:
+        with open(FICHIER_SOURCES, "r", encoding="utf-8") as f:
             sources = []
             for ligne in f:
                 s = normaliser_url(ligne)
@@ -228,10 +230,10 @@ def charger_sources():
                     sources.append(s)
             return list(dict.fromkeys(sources))
     except FileNotFoundError:
-        print("ERREUR : Fichier sources.txt introuvable.")
+        print(f"ERREUR : fichier {FICHIER_SOURCES} introuvable.")
         return []
     except Exception as e:
-        print(f"ERREUR lors de la lecture de sources.txt : {e}")
+        print(f"ERREUR lors de la lecture de {FICHIER_SOURCES} : {e}")
         return []
 
 def envoyer_nouveaux_sites(nouveaux_sites_data):
@@ -270,7 +272,7 @@ def main():
 
     if not API_BASE_URL or not WEBHOOK_TOKEN:
         print("ERREUR CRITIQUE : API_BASE_URL ou WEBHOOK_TOKEN non défini(s).")
-        return
+        sys.exit(1)  # le job GitHub passe au rouge au lieu de sembler réussi
 
     debut = time.monotonic()
     existants = recuperer_sites_existants()
@@ -282,8 +284,8 @@ def main():
 
     sources = charger_sources()
     if not sources:
-        print("Aucune source valide à analyser.")
-        return
+        print("ERREUR : aucune source valide à analyser.")
+        sys.exit(1)
 
     print(f"\n→ {len(sources)} sources uniques chargées.")
 
